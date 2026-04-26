@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sách công việc</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nội dung</th>
+        <th>Hạn</th>
+        <th>Trạng thái</th>
+        <th>Ưu tiên</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="t : ${todos}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.content}"></td>
+        <td th:text="${t.dueDate}"></td>
+        <td th:text="${t.status}"></td>
+        <td th:text="${t.priority}"></td>
+
+        <td>
+            <a th:href="@{/edit/{id}(id=${t.id})}">Sửa</a>
+
+            <a th:href="@{/delete/{id}(id=${t.id})}"
+               onclick="return confirm('Bạn có chắc muốn xóa không?')">
+                Xóa
+            </a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Thêm / Sửa</h2>
+
+<form th:action="@{/save}" method="post" th:object="${todo}">
+
+    <!-- ⚠️ QUAN TRỌNG -->
+    <input type="hidden" th:field="*{id}"/>
+
+    Nội dung:
+    <input type="text" th:field="*{content}">
+    <span th:errors="*{content}" style="color:red"></span>
+    <br>
+
+    Hạn:
+    <input type="date" th:field="*{dueDate}">
+    <span th:errors="*{dueDate}" style="color:red"></span>
+    <br>
+
+    Trạng thái:
+    <input type="text" th:field="*{status}">
+    <br>
+
+    Ưu tiên:
+    <input type="text" th:field="*{priority}">
+    <br>
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
